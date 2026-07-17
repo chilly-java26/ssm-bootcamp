@@ -2,6 +2,9 @@ package com.bootcamp.entity;
 
 import java.math.BigDecimal;
 
+/**
+ * 员工实体类
+ */
 public class Employee {
     private Long id;
     private String name;
@@ -9,6 +12,12 @@ public class Employee {
     private BigDecimal salary;
 
     public Employee() {
+    }
+
+    public Employee(String name, String department, BigDecimal salary) {
+        this.name = name;
+        this.department = department;
+        this.salary = salary;
     }
 
     public Employee(Long id, String name, String department, BigDecimal salary) {
