@@ -1,5 +1,5 @@
 代码写了什么？
-一个继承 HttpServlet 的类，加 @WebServlet 指定 URL。
+HelloServlet是一个继承 HttpServlet 的类，加 @WebServlet 指定 URL。
 重写 doGet 方法写响应逻辑。
 
 如何运行？
