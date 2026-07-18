@@ -69,6 +69,29 @@
                     </arguments>
                 </configuration>
             </plugin>
+
+            <!-- MyBatis Generator 逆向工程插件 -->
+            <plugin>
+                <groupId>org.mybatis.generator</groupId>
+                <artifactId>mybatis-generator-maven-plugin</artifactId>
+                <version>1.4.2</version>
+                <configuration>
+                    <!-- 配置文件位置 -->
+                    <configurationFile>${basedir}/src/main/resources/generatorConfig.xml</configurationFile>
+                    <!-- 是否覆盖已存在的文件 -->
+                    <overwrite>true</overwrite>
+                    <!-- 是否在控制台输出详细信息 -->
+                    <verbose>true</verbose>
+                </configuration>
+                <dependencies>
+                    <!-- MySQL 驱动（Generator 需要连接数据库） -->
+                    <dependency>
+                        <groupId>com.mysql</groupId>
+                        <artifactId>mysql-connector-j</artifactId>
+                        <version>8.0.33</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
         </plugins>
     </build>
 

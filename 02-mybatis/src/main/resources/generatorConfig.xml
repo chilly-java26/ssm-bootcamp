@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE generatorConfiguration
+        PUBLIC "-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN"
+        "http://mybatis.org/dtd/mybatis-generator-config_1_0.dtd">
+
+<generatorConfiguration>
+    <!-- 
+        MyBatis Generator 逆向工程配置文件
+        
+        功能：根据数据库表自动生成：
+        1. 实体类（Entity）
+        2. Mapper 接口
+        3. Mapper XML 文件
+        
+        使用方法：
+        mvn mybatis-generator:generate
+        
+        注意：
+        - 生成前请确保数据库表已创建
+        - 修改数据库连接信息
+        - 生成的代码会覆盖已存在的文件（除了 XML 会追加）
+    -->
+    
+    <context id="MySQLTables" targetRuntime="MyBatis3">
+        
+        <!-- 生成的代码注释配置 -->
+        <commentGenerator>
+            <!-- 是否去除自动生成的注释（建议设为 true，注释太冗长） -->
+            <property name="suppressAllComments" value="true"/>
+            <!-- 是否去除时间戳 -->
+            <property name="suppressDate" value="true"/>
+        </commentGenerator>
+
+        <!-- 数据库连接配置 -->
+        <jdbcConnection 
+            driverClass="com.mysql.cj.jdbc.Driver"
+            connectionURL="jdbc:mysql://localhost:3306/ssm_bootcamp?useSSL=false&amp;serverTimezone=Asia/Shanghai&amp;characterEncoding=utf8&amp;allowPublicKeyRetrieval=true"
+            userId="root"
+            password="root">
+            <!-- 请修改为你的数据库密码 -->
+            
+            <!-- 解决 MySQL 8.0 会把其他数据库的表也生成的问题 -->
+            <property name="nullCatalogMeansCurrent" value="true"/>
+        </jdbcConnection>
+
+        <!-- Java 类型解析器配置 -->
+        <javaTypeResolver>
+            <!-- 是否使用 BigDecimal，false 会将 DECIMAL 转为 Integer -->
+            <property name="forceBigDecimals" value="true"/>
+        </javaTypeResolver>
+
+        <!-- 
+            实体类生成配置
+            targetPackage：生成的包名
+            targetProject：生成的目录路径
+        -->
+        <javaModelGenerator 
+            targetPackage="com.bootcamp.entity" 
+            targetProject="src/main/java">
+            <!-- 是否允许子包（com.bootcamp.entity.employee） -->
+            <property name="enableSubPackages" value="false"/>
+            <!-- 是否对字符串类型字段去除前后空格 -->
+            <property name="trimStrings" value="true"/>
+        </javaModelGenerator>
+
+        <!-- 
+            Mapper XML 文件生成配置
+        -->
+        <sqlMapGenerator 
+            targetPackage="mapper" 
+            targetProject="src/main/resources">
+            <property name="enableSubPackages" value="false"/>
+        </sqlMapGenerator>
+
+        <!-- 
+            Mapper 接口生成配置
+            type="XMLMAPPER"：生成基于 XML 的 Mapper
+            type="ANNOTATEDMAPPER"：生成基于注解的 Mapper
+        -->
+        <javaClientGenerator 
+            type="XMLMAPPER" 
+            targetPackage="com.bootcamp.mapper" 
+            targetProject="src/main/java">
+            <property name="enableSubPackages" value="false"/>
+        </javaClientGenerator>
+
+        <!-- 
+            要生成的表配置
+            tableName：数据库表名
+            domainObjectName：生成的实体类名
+            enableCountByExample：是否生成 countByExample 方法
+            enableUpdateByExample：是否生成 updateByExample 方法
+            enableDeleteByExample：是否生成 deleteByExample 方法
+            enableSelectByExample：是否生成 selectByExample 方法
+            selectByExampleQueryId：是否生成 selectByExampleWithBLOBs 方法
+            
+            如果都设为 false，则只生成基础的 CRUD 方法：
+            - insert
+            - insertSelective（只插入非 null 字段）
+            - selectByPrimaryKey
+            - updateByPrimaryKey
+            - updateByPrimaryKeySelective（只更新非 null 字段）
+            - deleteByPrimaryKey
+        -->
+        <table 
+            tableName="employee" 
+            domainObjectName="Employee"
+            enableCountByExample="false"
+            enableUpdateByExample="false"
+            enableDeleteByExample="false"
+            enableSelectByExample="false"
+            selectByExampleQueryId="false">
+            
+            <!-- 主键生成策略：使用数据库自增主键 -->
+            <generatedKey column="id" sqlStatement="JDBC"/>
+        </table>
+
+        <!-- 如果有其他表，继续添加 -->
+        <!--
+        <table 
+            tableName="department" 
+            domainObjectName="Department"
+            enableCountByExample="false"
+            enableUpdateByExample="false"
+            enableDeleteByExample="false"
+            enableSelectByExample="false"
+            selectByExampleQueryId="false">
+            <generatedKey column="id" sqlStatement="JDBC"/>
+        </table>
+        -->
+        
+    </context>
+</generatorConfiguration>

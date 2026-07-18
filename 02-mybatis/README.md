@@ -37,14 +37,21 @@
 ### ✅ 1. 引入 MyBatis 依赖
 - `mybatis` 3.5.13
 - `pagehelper` 5.3.3（分页插件）
+- `mybatis-generator-maven-plugin` 1.4.2（逆向工程）
 - `junit` 4.13.2（单元测试）
 - `logback-classic` 1.4.11（日志）
 
-### ✅ 2. MyBatis 配置文件
+### ✅ 2. MyBatis Generator 逆向工程
+- 根据数据库表自动生成：实体类、Mapper 接口、Mapper XML
+- 配置文件：`generatorConfig.xml`
+- 运行命令：`mvn mybatis-generator:generate` 或 `./run-generator.sh`
+- 详细文档：[GENERATOR.md](GENERATOR.md)
+
+### ✅ 3. MyBatis 配置文件
 - `mybatis-config.xml`：数据源配置、别名、插件配置
 - `EmployeeMapper.xml`：SQL 映射文件
 
-### ✅ 3. CRUD 操作（使用 `#{}` 防注入）
+### ✅ 4. CRUD 操作（使用 `#{}` 防注入）
 - `insert`：新增员工，支持主键回填
 - `deleteById`：根据 ID 删除
 - `update`：更新员工信息
@@ -70,6 +77,22 @@
 ---
 
 ## 快速开始
+
+### 0. (可选) 使用 MyBatis Generator 生成代码
+
+如果想体验逆向工程，可以先运行 Generator：
+
+```bash
+# 方式 1：使用脚本（推荐）
+./run-generator.sh
+
+# 方式 2：直接运行 Maven 命令
+mvn mybatis-generator:generate
+```
+
+**注意：**
+- 运行前需要修改 `generatorConfig.xml` 中的数据库密码
+- 详细说明请查看：[GENERATOR.md](GENERATOR.md)
 
 ### 1. 初始化数据库
 
