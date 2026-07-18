@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- namespace 必须是 Mapper 接口的全限定类名 -->
+<mapper namespace="com.bootcamp.mapper.EmployeeMapper">
+
+    <!-- 新增员工
+         useGeneratedKeys="true" 表示使用数据库自增主键
+         keyProperty="id" 表示将生成的主键值赋给 employee 对象的 id 属性
+    -->
+    <insert id="insert" parameterType="Employee" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO employee (name, department, salary)
+        VALUES (#{name}, #{department}, #{salary})
+    </insert>
+
+    <!-- 根据 ID 删除员工 -->
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM employee WHERE id = #{id}
+    </delete>
+
+    <!-- 更新员工信息 -->
+    <update id="update" parameterType="Employee">
+        UPDATE employee
+        SET name = #{name},
+            department = #{department},
+            salary = #{salary}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 根据 ID 查询员工 -->
+    <select id="selectById" parameterType="long" resultType="Employee">
+        SELECT id, name, department, salary
+        FROM employee
+        WHERE id = #{id}
+    </select>
+
+    <!-- 查询所有员工 -->
+    <select id="selectAll" resultType="Employee">
+        SELECT id, name, department, salary
+        FROM employee
+    </select>
+
+    <!-- 条件查询（动态 SQL）
+         #{} 使用预编译占位符 ?，防止 SQL 注入
+         <where> 标签会自动去掉多余的 AND/OR
+         <if> 标签判断参数是否为 null 或空字符串
+    -->
+    <select id="selectByCondition" resultType="Employee">
+        SELECT id, name, department, salary
+        FROM employee
+        <where>
+            <if test="name != null and name != ''">
+                AND name LIKE CONCAT('%', #{name}, '%')
+            </if>
+            <if test="department != null and department != ''">
+                AND department = #{department}
+            </if>
+            <if test="minSalary != null">
+                AND salary &gt;= #{minSalary}
+            </if>
+            <if test="maxSalary != null">
+                AND salary &lt;= #{maxSalary}
+            </if>
+        </where>
+    </select>
+
+</mapper>
