@@ -1,0 +1,125 @@
+{
+  "info": {
+    "name": "SSM Bootcamp API",
+    "description": "SpringMVC RESTful API 接口测试集合",
+    "version": "1.0.0"
+  },
+  "baseUrl": "http://localhost:8080",
+  "items": [
+    {
+      "name": "健康检查",
+      "request": {
+        "method": "GET",
+        "url": "/health",
+        "description": "检查服务是否正常运行"
+      }
+    },
+    {
+      "name": "获取 Token",
+      "request": {
+        "method": "GET",
+        "url": "/public/token",
+        "description": "模拟登录，获取访问 Token"
+      }
+    },
+    {
+      "name": "查询所有员工",
+      "request": {
+        "method": "GET",
+        "url": "/employees",
+        "headers": {
+          "Authorization": "Bearer my-secret-token"
+        }
+      }
+    },
+    {
+      "name": "根据 ID 查询员工",
+      "request": {
+        "method": "GET",
+        "url": "/employees/1",
+        "headers": {
+          "Authorization": "Bearer my-secret-token"
+        }
+      }
+    },
+    {
+      "name": "条件查询员工",
+      "request": {
+        "method": "GET",
+        "url": "/employees/search",
+        "params": {
+          "department": "研发部",
+          "minSalary": 10000
+        },
+        "headers": {
+          "Authorization": "Bearer my-secret-token"
+        }
+      }
+    },
+    {
+      "name": "新增员工",
+      "request": {
+        "method": "POST",
+        "url": "/employees",
+        "headers": {
+          "Authorization": "Bearer my-secret-token",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "钱七",
+          "department": "测试部",
+          "salary": 11000
+        }
+      }
+    },
+    {
+      "name": "更新员工",
+      "request": {
+        "method": "PUT",
+        "url": "/employees/5",
+        "headers": {
+          "Authorization": "Bearer my-secret-token",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "钱七",
+          "department": "测试部",
+          "salary": 15000
+        }
+      }
+    },
+    {
+      "name": "删除员工",
+      "request": {
+        "method": "DELETE",
+        "url": "/employees/5",
+        "headers": {
+          "Authorization": "Bearer my-secret-token"
+        }
+      }
+    },
+    {
+      "name": "批量新增员工",
+      "request": {
+        "method": "POST",
+        "url": "/employees/batch",
+        "headers": {
+          "Authorization": "Bearer my-secret-token",
+          "Content-Type": "application/json"
+        },
+        "body": [
+          {
+            "name": "孙八",
+            "department": "财务部",
+            "salary": 9000
+          },
+          {
+            "name": "周九",
+            "department": "行政部",
+            "salary": 8500
+          }
+        ]
+      }
+    }
+  ]
+}
