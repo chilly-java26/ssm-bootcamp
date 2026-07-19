@@ -8,7 +8,6 @@ import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.context.annotation.*;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
-import org.springframework.stereotype.Controller;
 import javax.sql.DataSource;
 
 @Configuration
@@ -27,6 +26,17 @@ public class AppConfig {
         ds.setUrl("jdbc:mysql://localhost:3306/ssm_bootcamp");
         ds.setUsername("root");
         ds.setPassword("root");
+        
+        // 开启 Druid 监控统计功能
+        try {
+            ds.setFilters("stat,wall");  // stat: SQL监控, wall: 防火墙
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        
+        // 可选：慢SQL记录配置
+        ds.setConnectionProperties("druid.stat.slowSqlMillis=1000;druid.stat.logSlowSql=true");
+        
         return ds;
     }
 
