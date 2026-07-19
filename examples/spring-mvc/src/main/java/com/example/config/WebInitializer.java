@@ -29,7 +29,12 @@ public class WebInitializer extends AbstractAnnotationConfigDispatcherServletIni
     public void onStartup(ServletContext servletContext) throws ServletException {
         super.onStartup(servletContext);
         
-        // 注册 Druid 监控页面 Servlet
+        // ===== 1. 注册去广告 Filter（必须在 StatViewServlet 之前） =====
+        FilterRegistration.Dynamic removeAdFilter = 
+            servletContext.addFilter("RemoveDruidAdFilter", new RemoveDruidAdFilter());
+        removeAdFilter.addMappingForUrlPatterns(null, false, "/druid/*");
+        
+        // ===== 2. 注册 Druid 监控页面 Servlet =====
         ServletRegistration.Dynamic statViewServlet = 
             servletContext.addServlet("DruidStatView", new StatViewServlet());
         statViewServlet.addMapping("/druid/*");
@@ -40,7 +45,7 @@ public class WebInitializer extends AbstractAnnotationConfigDispatcherServletIni
         statViewServlet.setInitParameter("resetEnable", "false");    // 禁用重置按钮
         // statViewServlet.setInitParameter("allow", "127.0.0.1");   // IP白名单（可选）
         
-        // 注册 Druid Web 监控 Filter
+        // ===== 3. 注册 Druid Web 监控 Filter =====
         FilterRegistration.Dynamic webStatFilter = 
             servletContext.addFilter("DruidWebStatFilter", new WebStatFilter());
         webStatFilter.addMappingForUrlPatterns(null, false, "/*");
